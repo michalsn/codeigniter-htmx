@@ -49,11 +49,10 @@ class Services extends BaseService
             return static::getSharedInstance('renderer', $viewPath, $config);
         }
 
-        $viewPath = $viewPath ?: (new Paths())->viewDirectory;
+        $viewPath = in_array($viewPath, [null, '', '0'], true) ? (new Paths())->viewDirectory : $viewPath;
+        $config ??= config(ViewConfig::class);
 
-        $config ??= config('View');
-
-        return new View($config, $viewPath, AppServices::locator(), CI_DEBUG, AppServices::logger());
+        return new View($config, $viewPath, AppServices::get('locator'), CI_DEBUG, AppServices::get('logger'));
     }
 
     /**

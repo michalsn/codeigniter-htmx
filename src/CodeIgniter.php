@@ -63,7 +63,7 @@ class CodeIgniter extends BaseCodeIgniter
 
         // This is mainly needed during testing...
         if (is_string($uri)) {
-            $uri = service('uri', $uri, false);
+            $uri = new URI($uri);
         }
 
         if (isset($_SESSION)) {

@@ -1,7 +1,7 @@
 <?php
 
-use CodeIgniter\Config\Services;
-use CodeIgniter\Config\View;
+use CodeIgniter\Config\View as ViewConfig;
+use Michalsn\CodeIgniterHtmx\View\View;
 
 if (! function_exists('view_fragment')) {
     /**
@@ -17,10 +17,9 @@ if (! function_exists('view_fragment')) {
      */
     function view_fragment(string $name, array|string $fragments, array $data = [], array $options = []): string
     {
-        $renderer = Services::renderer();
-
-        /** @var View $config */
-        $config   = config(View::class);
+        /** @var View */
+        $renderer = service('renderer');
+        $config   = config(ViewConfig::class);
         $saveData = $config->saveData;
 
         if (array_key_exists('saveData', $options)) {
