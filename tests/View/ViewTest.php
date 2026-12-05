@@ -212,7 +212,7 @@ final class ViewTest extends CIUnitTestCase
         $view->renderFragments('missing');
     }
 
-    public function testParseFragmentsNoMatch()
+    public function testParseFragmentsNoMatch(): void
     {
         $view = new View($this->config, $this->viewsDir, $this->loader, false);
 

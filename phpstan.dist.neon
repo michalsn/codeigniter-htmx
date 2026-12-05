@@ -2,7 +2,7 @@ includes:
     - phpstan-baseline.neon
 parameters:
 	tmpDir: build/phpstan
-	level: 5
+	level: 6
 	paths:
 		- src/
 		- tests/
@@ -11,7 +11,7 @@ parameters:
 	excludePaths:
 		- src/Debug/Toolbar.php
 		- src/Views/*
-	ignoreErrors:
+		- tests/_support/Views/*
 	universalObjectCratesClasses:
 		- CodeIgniter\Entity
 		- CodeIgniter\Entity\Entity

@@ -5,13 +5,12 @@ namespace Michalsn\CodeIgniterHtmx\View;
 use CodeIgniter\Debug\Toolbar\Collectors\Views;
 use CodeIgniter\Filters\DebugToolbar;
 use CodeIgniter\View\Exceptions\ViewException;
-use CodeIgniter\View\RendererInterface;
 use CodeIgniter\View\View as BaseView;
 use Config\Toolbar;
 use RuntimeException;
 
 /**
- * Class View
+ * @method self setData(array<mixed> $data = [], ?string $context = null)
  */
 class View extends BaseView
 {
@@ -43,7 +42,7 @@ class View extends BaseView
     }
 
     /**
-     * Captures the last fragment
+     * Captures the last fragment.
      *
      * @throws RuntimeException
      */
@@ -65,7 +64,7 @@ class View extends BaseView
     /**
      * Whether we should display fragments tags or not.
      */
-    protected function showFragments(bool $display = true): RendererInterface
+    protected function showFragments(bool $display = true): self
     {
         $this->showFragments = $display;
 
@@ -74,6 +73,8 @@ class View extends BaseView
 
     /**
      * Render fragments.
+     *
+     * @param array<string, mixed>|null $options
      */
     public function renderFragments(string $name, ?array $options = null, ?bool $saveData = null): string
     {
@@ -96,6 +97,10 @@ class View extends BaseView
 
     /**
      * Parse output to retrieve fragments.
+     *
+     * @param list<string> $fragments
+     *
+     * @return array<non-empty-string, non-empty-list<string|null>>
      */
     protected function parseFragments(string $output, array $fragments): array
     {

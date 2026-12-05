@@ -123,8 +123,7 @@ class IncomingRequest extends BaseIncomingRequest
     /**
      * Checks this request type.
      *
-     * @param         string                                                                                                      $type HTTP verb or 'json' or 'ajax' or 'htmx' or 'boosted' or 'partial' or 'full'
-     * @phpstan-param string|'get'|'post'|'put'|'delete'|'head'|'patch'|'options'|'json'|'ajax'|'htmx'|'boosted'|'partial'|'full' $type
+     * @param 'ajax'|'boosted'|'connect'|'delete'|'full'|'get'|'head'|'htmx'|'json'|'options'|'partial'|'patch'|'post'|'put'|'trace'|string $type HTTP verb or 'json' or 'ajax' or 'htmx' or 'boosted' or 'partial' or 'full'
      */
     public function is(string $type): bool
     {

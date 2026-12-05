@@ -22,11 +22,7 @@ final class HTMLFormatterTest extends CIUnitTestCase
 
     public function testEmptyHTML(): void
     {
-        $data = [];
-
-        $expected = '';
-
-        $this->assertSame($expected, $this->htmlFormatter->format($data));
+        $this->assertSame('', $this->htmlFormatter->format([])); // @phpstan-ignore method.impossibleType
     }
 
     public function testBasicHTML(): void

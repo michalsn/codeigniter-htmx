@@ -65,6 +65,8 @@ class Response extends BaseResponse
 
     /**
      * Allows you to trigger client side events.
+     *
+     * @param array<string, scalar>|string $params
      */
     public function triggerClientEvent(string $name, array|string $params = ''): Response
     {
