@@ -96,6 +96,7 @@ _modules/*
 # Visual Studio Code
 .vscode/
 
+/infection.json
 /.php-cs-fixer.php
 /psalm.xml
 /phpstan.neon
