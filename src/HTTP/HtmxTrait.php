@@ -6,6 +6,9 @@ use CodeIgniter\Exceptions\InvalidArgumentException;
 
 trait HtmxTrait
 {
+    /**
+     * @var list<non-empty-string>
+     */
     private array $swapOptions = [
         'innerHTML',
         'outerHTML',
@@ -26,7 +29,7 @@ trait HtmxTrait
     ];
 
     /**
-     * Validate swap option
+     * Validate swap option.
      */
     private function validateSwap(string $option, string $field = 'swap'): bool
     {

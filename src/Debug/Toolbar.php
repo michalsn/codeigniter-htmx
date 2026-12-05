@@ -17,8 +17,6 @@ class Toolbar extends BaseToolbar
 {
     /**
      * Prepare for debugging.
-     *
-     * @psalm-suppress UndefinedClass
      */
     public function prepare(?RequestInterface $request = null, ?ResponseInterface $response = null): void
     {

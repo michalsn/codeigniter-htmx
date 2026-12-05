@@ -7,6 +7,9 @@ use Michalsn\CodeIgniterHtmx\View\ToolbarDecorator;
 
 class Registrar
 {
+    /**
+     * @return array<string, mixed>
+     */
     public static function View(): array
     {
         return [

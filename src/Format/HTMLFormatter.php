@@ -13,14 +13,12 @@ class HTMLFormatter implements FormatterInterface
     /**
      * Takes the given data and formats it.
      *
-     * @param array|string|null $data
-     *
-     * @phpstan-return string
+     * @param array<array-key, mixed>|string|null $data
      */
     public function format($data): string
     {
         if ($data === null || $data === '' || $data === []) {
-            return '';
+            return ''; // @phpstan-ignore return.type
         }
 
         if (is_array($data)) {

@@ -129,7 +129,7 @@ final class CommonTest extends CIUnitTestCase
         $this->assertSame($expected, $result);
     }
 
-    public function testManySameNameFragments()
+    public function testManySameNameFragments(): void
     {
         $result = view_fragment('many/view1', ['fragment1']);
 

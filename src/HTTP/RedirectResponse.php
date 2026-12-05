@@ -12,6 +12,10 @@ class RedirectResponse extends BaseRedirectResponse
     /**
      * Sets the HX-Location to redirect
      * without reloading the whole page.
+     *
+     * @param array<string, scalar>|string|null $event
+     * @param array<string, string>|null        $headers
+     * @param array<string, mixed>|null         $values
      */
     public function hxLocation(
         string $path,
