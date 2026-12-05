@@ -4,7 +4,7 @@ A set of methods for `IncomingRequest`, `Response` and `RedirectResponse` classe
 
 It also provides some additional help with **handling errors** and **Debug Toolbar** in development mode as well as support for **view fragments**.
 
-This version targets the htmx 4 request/response model and event lifecycle. Applications that still use htmx 2 should use the `v2` branch.
+This version targets the HTMX 4 request/response model and event lifecycle. Applications that still use HTMX 2 should use the `v2` branch.
 
 [![PHPUnit](https://github.com/michalsn/codeigniter-htmx/actions/workflows/phpunit.yml/badge.svg)](https://github.com/michalsn/codeigniter-htmx/actions/workflows/phpunit.yml)
 [![PHPStan](https://github.com/michalsn/codeigniter-htmx/actions/workflows/phpstan.yml/badge.svg)](https://github.com/michalsn/codeigniter-htmx/actions/workflows/phpstan.yml)
@@ -19,7 +19,7 @@ This version targets the htmx 4 request/response model and event lifecycle. Appl
     composer require michalsn/codeigniter-htmx
 
 > [!NOTE]
-> This package does not install the browser-side htmx library. Install htmx 4 explicitly - for example, `npm install htmx.org@4` - and include it in your page. An unversioned npm install may still resolve to htmx 2 during the htmx 4 release transition.
+> This package does not install the browser-side HTMX library. Install HTMX 4 explicitly - for example, `npm install htmx.org@4` - and include it in your page. An unversioned npm install may still resolve to HTMX 2 during the HTMX 4 release transition.
 
 ## Docs
 
