@@ -52,7 +52,7 @@ return RectorConfig::configure()
         realpath(getcwd()) . '/vendor/codeigniter4/framework/system/Test/bootstrap.php',
     ])
     ->withPHPStanConfigs([
-        __DIR__ . '/phpstan.neon.dist',
+        __DIR__ . '/phpstan.dist.neon',
     ])
     ->withSkip([
         __DIR__ . '/src/Views',
