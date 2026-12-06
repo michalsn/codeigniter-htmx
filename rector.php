@@ -21,6 +21,7 @@ use Rector\EarlyReturn\Rector\If_\ChangeIfElseValueAssignToEarlyReturnRector;
 use Rector\EarlyReturn\Rector\If_\RemoveAlwaysElseRector;
 use Rector\EarlyReturn\Rector\Return_\PreparedValueToEarlyReturnRector;
 use Rector\Php55\Rector\String_\StringClassNameToClassConstantRector;
+use Rector\Php71\Rector\FuncCall\RemoveExtraParametersRector;
 use Rector\Php73\Rector\FuncCall\StringifyStrNeedlesRector;
 use Rector\PHPUnit\AnnotationsToAttributes\Rector\Class_\AnnotationWithValueToAttributeRector;
 use Rector\PHPUnit\CodeQuality\Rector\Class_\YieldDataProviderRector;
@@ -66,6 +67,11 @@ return RectorConfig::configure()
 
         // May load view files directly when detecting classes
         StringClassNameToClassConstantRector::class,
+
+        // Exclude test file because `is_cli()` is mocked and Rector might remove needed parameters.
+        RemoveExtraParametersRector::class => [
+            __DIR__ . '/tests/Debug/ToolbarTest.php',
+        ],
     ])
     // auto import fully qualified class names
     ->withImportNames()

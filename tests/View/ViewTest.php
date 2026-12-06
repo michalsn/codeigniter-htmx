@@ -221,4 +221,32 @@ final class ViewTest extends CIUnitTestCase
 
         $this->assertSame([], $result);
     }
+
+    public function testRenderNamespacedViewPriorityToAppViews(): void
+    {
+        $loader = $this->createMock(FileLocatorInterface::class);
+        $loader->expects($this->once())
+            ->method('locateFile')
+            ->with('Support\Views\view_fragment.php', 'Views', 'php')
+            ->willReturn($this->viewsDir . '/view_fragment.php');
+
+        $view = new View($this->config, $this->viewsDir, $loader, false);
+
+        $view->setVar('testString1', 'Hello World');
+        $view->setVar('testString2', 'Hello World');
+        $expected = "Hello World, fragment1!\n";
+
+        $this->assertSame($expected, $view->renderFragments('Support\Views\view_fragment', ['fragments' => ['sample1']]));
+    }
+
+    public function testRenderNamespacedViewPriorityToOverrideViews(): void
+    {
+        $view = new View($this->config, $this->viewsDir, null, false);
+
+        $view->setVar('testString1', 'Hello User');
+        $view->setVar('testString2', 'Hello Admin');
+        $expected = "Hello Admin, fragment2 (rewrite)!\n";
+
+        $this->assertSame($expected, $view->renderFragments('Custom\Views\view_fragment', ['fragments' => ['sample2']]));
+    }
 }
