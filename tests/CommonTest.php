@@ -5,10 +5,12 @@ declare(strict_types=1);
 namespace Tests;
 
 use CodeIgniter\Test\CIUnitTestCase;
+use PHPUnit\Framework\Attributes\RunClassInSeparateProcess;
 
 /**
  * @internal
  */
+#[RunClassInSeparateProcess]
 final class CommonTest extends CIUnitTestCase
 {
     protected function setUp(): void
